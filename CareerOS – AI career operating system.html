@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CareerOS – AI career operating system</title>
+<style>
+:root{--bg:#0a0f24;--sf:#111833;--cd:#161f42;--ln:#2a3566;--tx:#e9ecff;--mu:#97a2d6;--a:#6366f1;--b:#a855f7;--ok:#34d399;--er:#f87171;--wa:#fbbf24;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}h1,h2,h3{margin:0;line-height:1.2}h2{font-size:24px;margin-bottom:4px}h3{font-size:16px}
+.g{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+nav{background:var(--sf);border-right:1px solid var(--ln);padding:16px 10px;position:sticky;top:0;height:100vh;overflow:auto}
+nav .lg{font-weight:800;font-size:20px;padding:6px 12px 14px}
+nav a{display:flex;gap:10px;padding:9px 12px;border-radius:10px;color:var(--mu);margin-bottom:2px;transition:.15s}
+nav a:hover{background:var(--cd);color:var(--tx)}nav a.on{background:linear-gradient(90deg,var(--a),var(--b));color:#fff}
+.top{display:none}
+main{padding:24px;max-width:1100px;width:100%;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sub{color:var(--mu);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:.2s}
+a.card:hover{transform:translateY(-2px);border-color:var(--a)}
+.big{font-size:34px;font-weight:800}.mu{color:var(--mu);font-size:13px}
+.bar{height:8px;border-radius:8px;background:var(--ln);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));transition:width .5s}
+input,textarea,select{width:100%;background:var(--sf);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:9px 11px;font:inherit}
+textarea{min-height:80px;resize:vertical}label{font-size:12px;color:var(--mu);display:block;margin:6px 0 3px}
+button,.btn{border:0;border-radius:10px;padding:9px 15px;font:inherit;font-weight:600;color:#fff;background:linear-gradient(90deg,var(--a),var(--b));cursor:pointer;display:inline-block;transition:.15s}
+button:hover:not(:disabled){transform:translateY(-1px)}button:disabled{opacity:.55;cursor:wait}
+.gh{background:transparent;border:1px solid var(--ln);color:var(--tx)}
+:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:0 0 auto}.fl{flex:1!important}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--ln);color:var(--mu)}
+.demo{border-color:var(--wa);color:var(--wa)}
+.chk{display:flex;gap:10px;align-items:center;padding:6px 0;cursor:pointer}.chk input{width:18px;height:18px;accent-color:var(--a)}
+.chk.d span{text-decoration:line-through;color:var(--mu)}
+.err{color:var(--er);font-size:13px;margin:6px 0}.empty{padding:28px;text-align:center;color:var(--mu);border:1px dashed var(--ln);border-radius:14px}
+.msgs{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto;padding:4px}
+.m{padding:10px 13px;border-radius:12px;max-width:85%;white-space:pre-wrap}.m.u{align-self:flex-end;background:var(--a)}.m.c{background:var(--sf);border:1px solid var(--ln)}
+.hero{text-align:center;padding:60px 20px 30px;max-width:820px;margin:auto}.hero h1{font-size:clamp(34px,6vw,56px)}
+.land{max-width:1000px;margin:auto;padding:0 20px 60px}
+.opt{display:block;width:100%;text-align:left;margin:4px 0;background:var(--sf);border:1px solid var(--ln)}.opt.ok{border-color:var(--ok)}.opt.no{border-color:var(--er)}
+@media(max-width:820px){.shell{grid-template-columns:1fr}nav{position:fixed;z-index:20;left:0;top:0;width:250px;transform:translateX(-105%);transition:.25s;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+nav.open{transform:none}.top{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--sf);border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:10}main{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const NAV=[['dashboard','Dashboard','◧'],['discover','Discover','✦'],['roadmap','Career Roadmap','⇢'],['learn','Learn & Upskill','✎'],['projects','Projects & Portfolio','❒'],['opportunities','Opportunities','⚑'],['identity','Professional Identity','☺'],['jobs','Internships & Jobs','✉'],['agent','AI Career Agent','✺'],['settings','Settings','⚙']];
+const SEED={p:{name:'Alex Morgan',goal:'Full Stack Developer',level:'Beginner',headline:'',summary:'',skills:['HTML','CSS','JavaScript']},
+road:[{l:'Beginner',w:'6 weeks',s:[['HTML',1],['CSS',1],['JavaScript',1],['Git basics',1]]},{l:'Intermediate',w:'10 weeks',s:[['React',0],['Node.js',0],['REST APIs',0],['SQL',0]]},{l:'Advanced',w:'8 weeks',s:[['Authentication',0],['Testing',0],['Deployment',0]]}],
+projects:[{t:'Personal portfolio site',d:'Responsive static site with about, projects and contact sections.',tech:'HTML, CSS',st:'Done',gh:''},{t:'To-do app',d:'Add, complete and filter tasks in vanilla JavaScript.',tech:'JavaScript',st:'Done',gh:''},{t:'Weather dashboard',d:'Fetch and display a forecast from a public API.',tech:'JavaScript, REST',st:'In progress',gh:''}],
+checks:[1,1,0,0,0,0,0,0],daily:[0,0,0],apps:[],careers:[],chat:[],hl:[],bul:[]};
+const CH=['Resume drafted','GitHub profile set up','2+ projects with READMEs','LinkedIn profile complete','Data structures basics practised','Mock interview done','Portfolio site live','Applied to first internship'];
+const DAILY=['Study one new concept (30 min)','Code for 45 minutes','Review notes and push to GitHub'];
+const OPP=[['Campus Hackathon (sample)','Hackathon','Sample: 48-hour build event for students.','Deadline varies'],['Weekly Coding Contest (sample)','Competition','Sample: timed algorithm problems online.','Weekly'],['Intro to React Workshop (sample)','Workshop','Sample: hands-on beginner workshop.','Date TBD'],['Web Dev Meetup (sample)','Event','Sample: local talks and networking.','Monthly'],['Student Developers Community (sample)','Community','Sample: peer help and study groups.','Open'],['Good First Issues (sample)','Open source','Sample: beginner-friendly issues on public repos.','Rolling']];
+const JOBS=[['Junior Web Developer Intern (sample)','Remote','HTML, CSS, JavaScript'],['Frontend Intern (sample)','Hybrid','React, CSS'],['Backend Intern (sample)','On-site','Node.js, SQL']];
+let S;try{S=JSON.parse(localStorage.getItem('careeros'))}catch(e){}if(!S||!S.p)S=JSON.parse(JSON.stringify(SEED));
+const save=()=>{try{localStorage.setItem('careeros',JSON.stringify(S))}catch(e){}};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const all=()=>S.road.flatMap(r=>r.s),done=()=>all().filter(s=>s[1]).length;
+const pct=()=>all().length?Math.round(done()/all().length*100):0;
+const pd=()=>S.projects.filter(p=>p.st==='Done').length;
+const ready=()=>Math.min(100,Math.round(pct()*.6+Math.min(pd(),5)*6+S.checks.filter(Boolean).length/CH.length*10));
+const ctx=()=>`Student: ${S.p.name}. Goal: ${S.p.goal}. Level: ${S.p.level}. Known skills: ${S.p.skills.join(', ')}. Roadmap progress ${pct()}%. Skills done: ${all().filter(s=>s[1]).map(s=>s[0]).join(', ')||'none'}. Skills pending: ${all().filter(s=>!s[1]).map(s=>s[0]).join(', ')}. Projects: ${S.projects.map(p=>p.t+' ('+p.st+')').join('; ')}. Readiness ${ready()}/100.`;
+let U={q:'',cat:'All',quiz:null,err:'',menu:false,busy:false};
+async function ai(p,json){const s=await claude.use('sample');if(!s)throw new Error('AI is unavailable here. Open this page from claude.ai while signed in.');
+const r=await s((json?'Return ONLY valid JSON with no markdown fences. ':'')+ctx()+'\n\n'+p,{cache:false});
+if(!json)return r.text;try{return JSON.parse(r.text.replace(/^```(?:json)?|```$/g,'').trim())}catch(e){throw new Error('AI returned data in an unexpected format. Please try again.')}}
+const arr=(x,k)=>{const a=Array.isArray(x)?x:x&&x[k];if(!Array.isArray(a)||!a.length)throw new Error('AI response was incomplete. Please try again.');return a};
+const ld=(l)=>`<div class="mu">${l}</div>`,bar=v=>`<div class="bar"><i style="width:${v}%"></i></div>`;
+const hd=(t,s)=>`<h2>${t}</h2><p class="sub">${s}</p>`,err=()=>U.err?`<div class="err" role="alert">${esc(U.err)}</div>`:'';
+const empty=t=>`<div class="empty">${t}</div>`;
+const V={
+dashboard(){const nx=all().find(s=>!s[1]);return hd(`Welcome back, ${esc(S.p.name.split(' ')[0])} 👋`,`Goal: <b>${esc(S.p.goal)}</b> · ${esc(S.p.level)}`)+`<div class="grid">
+<a class="card" href="#/discover"><h3>Career readiness</h3><div class="big g">${ready()}/100</div>${bar(ready())}</a>
+<a class="card" href="#/roadmap"><h3>Current roadmap</h3><div class="big g">${pct()}%</div>${bar(pct())}${ld(done()+' of '+all().length+' skills completed')}</a>
+<a class="card" href="#/learn"><h3>Weekly learning</h3><div class="big g">${S.daily.filter(Boolean).length}/3</div>${ld("Today's goals done")}</a>
+<a class="card" href="#/projects"><h3>Active projects</h3>${S.projects.filter(p=>p.st!=='Done').map(p=>'<div>'+esc(p.t)+'</div>').join('')||ld('None active')}${ld(pd()+' completed')}</a>
+<a class="card" href="#/opportunities"><h3>Upcoming opportunities <span class="tag demo">Demo</span></h3>${OPP.slice(0,3).map(o=>'<div>'+esc(o[0])+'</div>').join('')}</a>
+<a class="card" href="#/learn"><h3>Recommended next action</h3><div>${nx?'Learn <b>'+esc(nx[0])+'</b> and tick it off your roadmap.':'Roadmap complete! Apply to an internship.'}</div></a>
+<a class="card" href="#/agent" style="grid-column:1/-1"><h3>✺ AI Career Agent</h3>${ld('Ask “What should I learn this week?” or “Am I ready for an internship?”')}</a></div>`},
+discover(){return hd('Discover your path','Tell us about yourself and get five matched careers.')+`<div class="card"><label for="i1">Interests</label><input id="i1" placeholder="e.g. building websites, games, design">
+<label for="i2">Favorite subjects</label><input id="i2" placeholder="e.g. maths, art, physics">
+<label for="i3">Existing skills</label><input id="i3" value="${esc(S.p.skills.join(', '))}">
+<label for="i4">Preferred work style</label><select id="i4"><option>Independent</option><option>Team-based</option><option>Creative</option><option>Analytical</option></select>
+<label for="i5">Career ambitions</label><textarea id="i5" placeholder="Where do you want to be in 5 years?"></textarea>${err()}
+<div><button data-a="disc">Find my careers</button></div></div>`+(S.careers.length?`<h3 style="margin:18px 0 8px">Your top 5 matches</h3><div class="grid">${S.careers.map((c,i)=>`<div class="card"><h3>${esc(c.title)} <span class="tag">${esc(c.fit)}% fit</span></h3><div>${esc(c.why)}</div>${ld('Skills: '+esc(c.skills.join(', ')))}${ld('Next: '+esc(c.next))}<div><button class="gh" data-a="goal" data-i="${i}">Set as my goal</button></div></div>`).join('')}</div>`:'')},
+roadmap(){return hd('Career roadmap',`${esc(S.p.goal)} · ${pct()}% complete`)+bar(pct())+`<div class="row" style="margin:12px 0"><button data-a="road">Generate roadmap for my goal</button></div>${err()}<div class="grid">${S.road.map((r,i)=>`<div class="card"><h3>${esc(r.l)} <span class="tag">${esc(r.w)}</span></h3>${bar(r.s.length?Math.round(r.s.filter(s=>s[1]).length/r.s.length*100):0)}${r.s.map((s,j)=>`<label class="chk ${s[1]?'d':''}"><input type="checkbox" data-a="sk" data-i="${i}" data-j="${j}" ${s[1]?'checked':''}><span>${esc(s[0])}</span></label>`).join('')}</div>`).join('')}</div>`},
+learn(){const nx=all().filter(s=>!s[1]).slice(0,4);return hd('Learn & upskill','Daily goals, skill gaps and quizzes.')+`<div class="grid"><div class="card"><h3>Daily goals</h3>${DAILY.map((d,i)=>`<label class="chk ${S.daily[i]?'d':''}"><input type="checkbox" data-a="dl" data-i="${i}" ${S.daily[i]?'checked':''}><span>${d}</span></label>`).join('')}</div>
+<div class="card"><h3>Skill gap analysis</h3>${nx.length?nx.map(s=>`<div>• ${esc(s[0])}</div>`).join(''):ld('No gaps left on your roadmap')}${ld('Pending: '+all().filter(s=>!s[1]).length+' skills')}<div><button class="gh" data-a="gap">AI gap advice</button></div><div class="mu" style="white-space:pre-wrap">${esc(U.gap||'')}</div></div></div>
+<div class="card" style="margin-top:14px"><h3>AI quiz</h3><div class="row"><select id="qs" class="fl">${[...S.p.skills,...all().map(s=>s[0])].filter((v,i,a)=>a.indexOf(v)===i).map(s=>`<option>${esc(s)}</option>`).join('')}</select><button data-a="quiz">Generate quiz</button></div>${err()}
+${U.quiz?U.quiz.map((q,i)=>`<div><b>${i+1}. ${esc(q.q)}</b>${q.o.map((o,j)=>`<button class="opt gh ${q.r==null?'':j===q.a?'ok':j===q.r?'no':''}" data-a="ans" data-i="${i}" data-j="${j}" ${q.r==null?'':'disabled'}>${esc(o)}</button>`).join('')}</div>`).join(''):''}</div>`},
+projects(){return hd('Projects & portfolio','Build, track and showcase your work.')+`<div class="row" style="margin-bottom:12px"><button data-a="pj">Generate project ideas</button></div>${err()}<div id="ideas" class="grid">${(U.ideas||[]).map((p,i)=>`<div class="card"><h3>${esc(p.title)} <span class="tag">${esc(p.level)}</span></h3><div>${esc(p.desc)}</div>${ld('Tech: '+esc(p.tech))}${ld('Milestones: '+esc(p.steps))}<div><button class="gh" data-a="addp" data-i="${i}">Add to my projects</button></div></div>`).join('')}</div>
+<h3 style="margin:16px 0 8px">My portfolio</h3>${S.projects.length?`<div class="grid">${S.projects.map((p,i)=>`<div class="card"><h3>${esc(p.t)}</h3><div>${esc(p.d)}</div>${ld('Tech: '+esc(p.tech))}<select data-a="pst" data-i="${i}" aria-label="Status">${['Planned','In progress','Done'].map(s=>`<option ${s===p.st?'selected':''}>${s}</option>`).join('')}</select><input data-a="gh" data-i="${i}" value="${esc(p.gh)}" placeholder="https://github.com/you/repo" aria-label="GitHub URL">${p.gh?`<a class="tag" href="${esc(p.gh)}" target="_blank" rel="noopener">Open repository ↗</a>`:''}</div>`).join('')}</div>`:empty('No projects yet. Generate some ideas above.')}`},
+opportunities(){const f=OPP.filter(o=>(U.cat==='All'||o[1]===U.cat)&&(o[0]+o[2]).toLowerCase().includes(U.q.toLowerCase()));
+return hd('Opportunities','Sample entries only. Verify real listings on official organiser sites.')+`<div class="row" style="margin-bottom:12px"><input id="oq" class="fl" placeholder="Search…" value="${esc(U.q)}" aria-label="Search"><select id="oc" aria-label="Category">${['All',...new Set(OPP.map(o=>o[1]))].map(c=>`<option ${c===U.cat?'selected':''}>${c}</option>`).join('')}</select></div><div class="grid" id="opl">${V._ol(f)}</div>`},
+_ol:f=>f.length?f.map(o=>`<div class="card"><h3>${esc(o[0])}</h3><div class="row"><span class="tag">${esc(o[1])}</span><span class="tag demo">Demo data</span></div><div>${esc(o[2])}</div>${ld('Deadline: '+esc(o[3])+' · No live link (demo)')}</div>`).join(''):empty('No matches. Try another search.'),
+identity(){const p=S.p;return hd('Professional identity','Edit your profile, generate content and export.')+`<div class="grid"><div class="card"><label for="pn">Name</label><input id="pn" value="${esc(p.name)}"><label for="ph">LinkedIn headline</label><input id="ph" value="${esc(p.headline)}"><label for="ps">Professional summary</label><textarea id="ps">${esc(p.summary)}</textarea><label for="pk">Skills (comma separated)</label><input id="pk" value="${esc(p.skills.join(', '))}">${err()}<div class="row"><button data-a="prof">Save</button><button class="gh" data-a="gen">AI generate</button><button class="gh" data-a="exp">Export</button></div></div>
+<div class="card"><h3>Suggestions</h3>${S.hl.length?S.hl.map(h=>`<div>• ${esc(h)}</div>`).join(''):ld('Press “AI generate” for headlines, resume bullets and tips.')}${S.bul.length?'<h3>Resume bullets</h3>'+S.bul.map(h=>`<div>• ${esc(h)}</div>`).join(''):''}<h3>Skills showcase</h3><div class="row">${p.skills.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div></div></div>`},
+jobs(){return hd('Internships & jobs','Prepare, practise and track applications.')+`<div class="grid"><div class="card"><h3>Readiness checklist</h3>${CH.map((c,i)=>`<label class="chk ${S.checks[i]?'d':''}"><input type="checkbox" data-a="ck" data-i="${i}" ${S.checks[i]?'checked':''}><span>${c}</span></label>`).join('')}</div>
+<div class="card"><h3>Listings <span class="tag demo">Demo data</span></h3>${JOBS.map((j,i)=>`<div><b>${esc(j[0])}</b>${ld(esc(j[1])+' · '+esc(j[2]))}<button class="gh" data-a="trk" data-i="${i}">Track application</button></div>`).join('')}</div>
+<div class="card"><h3>Application tracker</h3>${S.apps.length?S.apps.map((a,i)=>`<div class="row"><span class="fl">${esc(a.t)}</span><select data-a="ast" data-i="${i}" aria-label="Status">${['Saved','Applied','Interview','Offer','Rejected'].map(s=>`<option ${s===a.s?'selected':''}>${s}</option>`).join('')}</select></div>`).join(''):empty('Nothing tracked yet.')}</div>
+<div class="card"><h3>Mock interview</h3><div id="iq" class="mu">${esc(U.iq||'Generate a question to begin.')}</div><button class="gh" data-a="iqg">New question</button><textarea id="ia" placeholder="Your answer…"></textarea><button data-a="ifb">Get feedback</button><div id="ifb" style="white-space:pre-wrap">${esc(U.ifb||'')}</div>${err()}</div>
+<div class="card"><h3>Resume feedback</h3><textarea id="rt" placeholder="Paste your resume text…"></textarea><button data-a="rfb">Get AI feedback</button><div id="rfbo" style="white-space:pre-wrap">${esc(U.rfb||'')}</div></div></div>`},
+agent(){return hd('AI Career Agent','Knows your goal, progress and projects.')+`<div class="card"><div class="row">${['What should I learn this week?','Suggest three projects for my skill level.','How can I improve my resume?','Am I ready for an internship?'].map(p=>`<button class="gh" data-a="say" data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div>
+<div class="msgs" id="msgs" aria-live="polite">${S.chat.length?S.chat.map(m=>`<div class="m ${m.r}">${esc(m.t)}</div>`).join(''):empty('Ask anything about your career.')}</div>${err()}
+<div class="row"><input id="ci" class="fl" placeholder="Type a message…" aria-label="Message"><button data-a="send" id="cs">Send</button></div></div>`},
+settings(){return hd('Settings','Your profile drives every module.')+`<div class="card" style="max-width:520px"><label for="sn">Name</label><input id="sn" value="${esc(S.p.name)}"><label for="sg">Career goal</label><input id="sg" value="${esc(S.p.goal)}"><label for="sl">Level</label><select id="sl">${['Beginner','Intermediate','Advanced'].map(l=>`<option ${l===S.p.level?'selected':''}>${l}</option>`).join('')}</select>${err()}<div class="row"><button data-a="set">Save</button><button class="gh" data-a="rst">Reset demo data</button></div></div>`}};
+function land(){return `<div class="land"><div class="hero"><span class="tag">AI-powered career OS</span><h1 style="margin:14px 0">Turn career <span class="g">confusion into clarity</span></h1><p class="sub">Students struggle to know which path to choose, what to learn, what to build and where to apply. CareerOS connects it all in one place.</p><a class="btn" href="#/dashboard" style="font-size:17px;padding:13px 26px">Get Started</a> <a class="btn gh" href="#/dashboard">Explore demo (Alex Morgan)</a></div>
+<div class="grid">${[['Discover','Match your interests to five careers.'],['Roadmap','Milestones and weekly goals.'],['Learn','Skill gaps, daily goals, AI quizzes.'],['Build','Project ideas and a portfolio.'],['Prepare','Interview practice and tracker.'],['AI Agent','A coach that knows your progress.']].map(f=>`<div class="card"><h3>${f[0]}</h3><div class="mu">${f[1]}</div></div>`).join('')}</div></div>`}
+function render(){const h=(location.hash.replace('#/','')||'');const root=document.getElementById('root');
+if(!V[h]){root.innerHTML=land();return}
+root.innerHTML=`<div class="top"><button class="gh" data-a="menu" aria-label="Menu">☰</button><b class="g">CareerOS</b></div><div class="shell"><nav id="nav" class="${U.menu?'open':''}"><div class="lg g">CareerOS</div>${NAV.map(n=>`<a href="#/${n[0]}" class="${n[0]===h?'on':''}"><span aria-hidden="true">${n[2]}</span>${n[1]}</a>`).join('')}<a href="#/">← Landing page</a></nav><main id="main">${V[h]()}</main></div>`;U.menu=false;const m=document.getElementById('msgs');if(m)m.scrollTop=m.scrollHeight}
+const val=id=>(document.getElementById(id)||{}).value||'';
+async function run(b,fn){U.err='';const t=b.textContent;b.disabled=true;b.textContent='Working…';try{await fn()}catch(e){U.err=e.message||'Something went wrong.'}save();render()}
+const A={menu(){document.getElementById('nav').classList.toggle('open')},
+sk(b){S.road[+b.dataset.i].s[+b.dataset.j][1]=b.checked?1:0;save();render()},dl(b){S.daily[+b.dataset.i]=b.checked?1:0;save();render()},ck(b){S.checks[+b.dataset.i]=b.checked?1:0;save();render()},
+disc(b){const f=['i1','i2','i3','i4','i5'].map(val);if(f[0].trim().length<3||f[4].trim().length<3){U.err='Please fill in your interests and ambitions.';render();return}
+run(b,async()=>{const r=arr(await ai(`Interests: ${f[0]}. Subjects: ${f[1]}. Skills: ${f[2]}. Work style: ${f[3]}. Ambitions: ${f[4]}. Give the top 5 careers as JSON array of {title,fit(0-100 number),why,skills(array),next}.`,1),'careers');
+S.careers=r.slice(0,5).map(c=>{if(!c.title||!Array.isArray(c.skills))throw new Error('AI response was incomplete. Please try again.');return{title:String(c.title),fit:Math.round(+c.fit||0),why:String(c.why||''),skills:c.skills.map(String),next:String(c.next||'')}})})},
+goal(b){S.p.goal=S.careers[+b.dataset.i].title;save();location.hash='#/roadmap'},
+road(b){run(b,async()=>{const r=arr(await ai(`Create a roadmap for becoming a ${S.p.goal}. JSON array of exactly 3 items {level("Beginner"|"Intermediate"|"Advanced"),weeks(string),skills(array of 3-5 skill names)}. Mark nothing complete.`,1),'roadmap');
+const done=new Set(all().filter(s=>s[1]).map(s=>s[0].toLowerCase()));S.road=r.slice(0,3).map(x=>{if(!Array.isArray(x.skills))throw new Error('AI response was incomplete. Please try again.');return{l:String(x.level),w:String(x.weeks||''),s:x.skills.map(n=>[String(n),done.has(String(n).toLowerCase())?1:0])}})})},
+quiz(b){run(b,async()=>{const r=arr(await ai(`Make a 3-question multiple choice quiz on ${val('qs')}. JSON array of {q,o(array of 4),a(correct index 0-3)}.`,1),'quiz');U.quiz=r.slice(0,3).map(q=>{if(!Array.isArray(q.o)||q.o.length<2||!(q.a>=0&&q.a<q.o.length))throw new Error('AI quiz was invalid. Please try again.');return{q:String(q.q),o:q.o.map(String),a:+q.a,r:null}})})},
+ans(b){U.quiz[+b.dataset.i].r=+b.dataset.j;render()},
+pj(b){run(b,async()=>{const r=arr(await ai('Suggest 3 projects (beginner to advanced) for my goal and skills. JSON array of {title,level,desc,tech,steps}.',1),'projects');U.ideas=r.slice(0,3).map(p=>({title:String(p.title||'Untitled'),level:String(p.level||''),desc:String(p.desc||''),tech:String(p.tech||''),steps:String(p.steps||'')}))})},
+addp(b){const p=U.ideas[+b.dataset.i];S.projects.push({t:p.title,d:p.desc,tech:p.tech,st:'Planned',gh:''});U.ideas.splice(+b.dataset.i,1);save();render()},
+pst(b){S.projects[+b.dataset.i].st=b.value;save();render()},
+gh(b){const v=b.value.trim();if(v&&!/^https:\/\/github\.com\/.+/.test(v)){U.err='GitHub URL must start with https://github.com/';b.value='';render();return}S.projects[+b.dataset.i].gh=v;save();render()},
+prof(b){const n=val('pn').trim();if(!n){U.err='Name is required.';render();return}S.p.name=n;S.p.headline=val('ph').trim();S.p.summary=val('ps').trim();S.p.skills=val('pk').split(',').map(s=>s.trim()).filter(Boolean);U.err='';save();render()},
+gen(b){run(b,async()=>{const r=await ai('JSON object {summary(string, 50 words), headlines(array of 3), bullets(array of 3 resume bullets)} for my professional profile.',1);if(!r.summary||!Array.isArray(r.headlines))throw new Error('AI response was incomplete. Please try again.');S.p.summary=String(r.summary);S.hl=r.headlines.map(String);S.bul=(r.bullets||[]).map(String)})},
+async exp(b){const p=S.p,t=`${p.name}\n${p.headline}\n\n${p.summary}\n\nSkills: ${p.skills.join(', ')}\n\nProjects:\n${S.projects.map(x=>'- '+x.t+' ('+x.st+') '+x.gh).join('\n')}`;try{const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:'profile.txt',data:t})}catch(e){try{await navigator.clipboard.writeText(t);alert('Download unavailable. Profile copied to clipboard.')}catch(x){alert('Export unavailable in this viewer.')}}},
+trk(b){const j=JOBS[+b.dataset.i];if(!S.apps.some(a=>a.t===j[0]))S.apps.push({t:j[0],s:'Saved'});save();render()},ast(b){S.apps[+b.dataset.i].s=b.value;save();render()},
+iqg(b){run(b,async()=>{U.iq=await ai(`Ask me ONE interview question suited to a ${S.p.level} ${S.p.goal} intern. Output only the question.`);U.ifb=''})},
+ifb(b){if(!U.iq||val('ia').trim().length<5){U.err='Generate a question and write an answer first.';render();return}const a=val('ia');run(b,async()=>{U.ifb=await ai(`Question: ${U.iq}\nMy answer: ${a}\nGive brief, kind feedback with one improved sentence.`)})},
+rfb(b){const t=val('rt').trim();if(t.length<40){U.err='Paste at least a few lines of resume text.';render();return}run(b,async()=>{U.rfb=await ai('Give 5 concise improvement suggestions for this resume:\n'+t.slice(0,4000))})},
+say(b){chat(b.dataset.p)},send(){chat(val('ci'))},
+set(b){const n=val('sn').trim(),g=val('sg').trim();if(!n||!g){U.err='Name and goal are required.';render();return}S.p.name=n;S.p.goal=g;S.p.level=val('sl');U.err='';save();render()},
+rst(){if(confirm('Reset all data to the demo student?')){S=JSON.parse(JSON.stringify(SEED));save();render()}}};
+async function chat(m){m=m.trim();if(!m)return;U.err='';S.chat.push({r:'u',t:m});render();
+try{const h=S.chat.slice(-9,-1).map(x=>(x.r==='u'?'Student: ':'Coach: ')+x.t).join('\n');S.chat.push({r:'c',t:await ai('You are a concise, practical career coach. Use the student data above.\n'+h+'\nStudent: '+m+'\nCoach:')})}catch(e){U.err=e.message}save();render()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.tagName==='SELECT'||(b.tagName==='INPUT'&&b.type!=='checkbox'))return;const f=A[b.dataset.a];if(f){if(b.dataset.a==='gap'){run(b,async()=>{U.gap=await ai('In under 90 words, analyse my skill gaps for my goal and say what to learn first.')});return}f(b)}});
+document.addEventListener('change',e=>{const b=e.target;if(b.tagName==='SELECT'&&b.dataset.a)A[b.dataset.a](b);else if(b.tagName==='INPUT'&&b.dataset.a==='gh')A.gh(b);else if(b.id==='oc'){U.cat=b.value;render()}});
+document.addEventListener('input',e=>{if(e.target.id==='oq'){U.q=e.target.value;document.getElementById('opl').innerHTML=V._ol(OPP.filter(o=>(U.cat==='All'||o[1]===U.cat)&&(o[0]+o[2]).toLowerCase().includes(U.q.toLowerCase())))}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ci')A.send()});
+window.addEventListener('hashchange',()=>{U.err='';render();window.scrollTo(0,0)});render();
+</script>
+</body>
+</html>
